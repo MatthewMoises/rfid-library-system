@@ -1,0 +1,41 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Library System</title>
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body class="auth">
+    <main class="card">
+        <h1>Library System</h1>
+
+        <div class="tabs" id="roleTabs">
+            <button type="button" class="active" data-role="student">Student</button>
+            <button type="button" data-role="admin">Admin</button>
+        </div>
+        <div class="tabs" id="modeTabs">
+            <button type="button" class="active" data-mode="login">Login</button>
+            <button type="button" data-mode="signup">Sign up</button>
+        </div>
+
+        <form id="authForm">
+            <div id="signupFields" hidden>
+                <input id="studentNumber" placeholder="Student number (from school)">
+                <input id="firstName" placeholder="First name">
+                <input id="lastName" placeholder="Last name">
+            </div>
+
+            <input id="email" type="email" placeholder="Email" required>
+            <input id="password" type="password" placeholder="Password" required>
+            <input id="confirmPassword" type="password" placeholder="Confirm password" hidden>
+
+            <button type="submit" id="submitBtn">Login</button>
+            <p id="message" class="message"></p>
+        </form>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    </body>
+    </html>

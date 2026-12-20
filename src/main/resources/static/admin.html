@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+<header>
+    <h1>Admin Dashboard</h1>
+    <button id="logoutBtn" class="ghost">Logout</button>
+</header>
+
+<section class="stats">
+    <div class="stat"><span class="stat-num" id="statBooks">–</span><span class="stat-label">Total books</span></div>
+    <div class="stat"><span class="stat-num" id="statPending">–</span><span class="stat-label">Pending requests</span></div>
+    <div class="stat"><span class="stat-num" id="statBorrowed">–</span><span class="stat-label">Currently borrowed</span></div>
+    <div class="stat stat-warn"><span class="stat-num" id="statOverdue">–</span><span class="stat-label">Overdue</span></div>
+</section>
+
+<nav class="tabs">
+    <button data-tab="books" class="active">Manage Books</button>
+    <button data-tab="reservations">Reservation Requests</button>
+    <button data-tab="borrows">Borrow Records</button>
+    <button data-tab="attendance">Attendance</button>
+    <button data-tab="students">Students &amp; Cards</button>
+</nav>
+
+<p id="toast" class="toast"></p>
+
+<!-- MANAGE BOOKS -->
+<section id="books" class="panel">
+    <form id="bookForm" class="row">
+        <input type="hidden" id="bookId">
+        <input id="title" placeholder="Title" required>
+        <input id="author" placeholder="Author" required>
+        <input id="year" type="number" placeholder="Year" required>
+        <input id="copies" type="number" min="0" placeholder="Copies" required>
+        <input id="pdfFile" type="file" accept="application/pdf" title="PDF file">
+        <input id="fileName" type="hidden">
+        <button type="submit" id="saveBtn">Add Book</button>
+        <button type="button" id="cancelBtn" class="ghost" hidden>Cancel</button>
+    </form>
+
+    <div class="row">
+        <input id="searchBox" placeholder="Search title, author, or code">
+        <button type="button" id="searchBtn">Search</button>
+        <button type="button" id="showAllBtn" class="ghost">Show all</button>
+    </div>
+
+    <table>
+        <thead>
+        <tr><th>Code</th><th>Title</th><th>Author</th><th>Year</th><th>Copies</th><th>File</th><th></th></tr>
+        </thead>
+        <tbody id="booksBody"></tbody>
+    </table>
+</section>
+
+<!-- RESERVATION REQUESTS -->
+<section id="reservations" class="panel" hidden>
+    <div class="row">
+        <select id="statusFilter">
+            <option value="PENDING">Pending</option>
+            <option value="APPROVED">Approved</option>
+            <option value="REJECTED">Rejected</option>
+            <option value="CANCELLED">Cancelled</option>
+            <option value="">All</option>
+        </select>
+    </div>
+    <table>
+        <thead>
+        <tr><th>Code</th><th>Student</th><th>Book</th><th>Reserved</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody id="reservationsBody"></tbody>
+    </table>
+</section>
+
+<!-- BORROW RECORDS -->
+<section id="borrows" class="panel" hidden>
+    <table>
+        <thead>
+        <tr><th>Code</th><th>Student</th><th>Book</th><th>Borrowed</th><th>Due</th><th>Returned</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody id="borrowsBody"></tbody>
+    </table>
+</section>
+<!-- ATTENDANCE -->
+<section id="attendance" class="panel" hidden>
+    <div class="row">
+        <input id="attDate" type="date" style="flex: 0 0 auto;">
+        <button type="button" id="attTodayBtn">Today</button>
+        <button type="button" id="attAllBtn" class="ghost">Show all</button>
+        <label><input type="checkbox" id="attInsideOnly"> Inside now only</label>
+        <strong id="insideCount"></strong>
+    </div>
+    <table>
+        <thead>
+        <tr><th>Student</th><th>Student No.</th><th>Time in</th><th>Time out</th><th>Duration</th><th>Status</th></tr>
+        </thead>
+        <tbody id="attendanceBody"></tbody>
+    </table>
+</section>
+
+<!-- STUDENTS & CARDS -->
+<section id="students" class="panel" hidden>
+    <div class="row">
+        <input id="studentSearch" placeholder="Search name or student number">
+    </div>
+    <table>
+        <thead>
+        <tr><th>Student No.</th><th>Name</th><th>RFID UID</th><th></th></tr>
+        </thead>
+        <tbody id="studentsBody"></tbody>
+    </table>
+</section>
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

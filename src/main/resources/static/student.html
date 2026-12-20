@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+<header>
+    <h1>Student Dashboard</h1>
+    <div class="user-box">
+        <span id="who"></span>
+        <button id="logoutBtn" class="ghost">Logout</button>
+    </div>
+</header>
+
+<nav class="tabs">
+    <button data-tab="books" class="active">Books</button>
+    <button data-tab="reservations">My Reservations</button>
+    <button data-tab="history">Borrowing History</button>
+    <button data-tab="visits">My Visits</button>
+    <button data-tab="profile">Profile</button>
+</nav>
+
+<p id="toast" class="toast"></p>
+
+<!-- BOOKS -->
+<section id="books" class="panel">
+    <div class="row">
+        <input id="searchBox" placeholder="Search title, author, or code">
+        <button type="button" id="searchBtn">Search</button>
+        <button type="button" id="showAllBtn" class="ghost">Show all</button>
+        <label><input type="checkbox" id="availableOnly"> Available only</label>
+    </div>
+    <table>
+        <thead>
+        <tr><th>Code</th><th>Title</th><th>Author</th><th>Year</th><th>Copies</th><th></th></tr>
+        </thead>
+        <tbody id="booksBody"></tbody>
+    </table>
+</section>
+
+<!-- MY RESERVATIONS -->
+<section id="reservations" class="panel" hidden>
+    <table>
+        <thead>
+        <tr><th>Code</th><th>Book</th><th>Reserved</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody id="reservationsBody"></tbody>
+    </table>
+</section>
+
+<!-- BORROWING HISTORY -->
+<section id="history" class="panel" hidden>
+    <table>
+        <thead>
+        <tr><th>Code</th><th>Book</th><th>Borrowed</th><th>Due</th><th>Returned</th><th>Status</th></tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+    </table>
+</section>
+
+<!-- MY VISITS (library attendance) -->
+<section id="visits" class="panel" hidden>
+    <table>
+        <thead>
+        <tr><th>Date</th><th>Time in</th><th>Time out</th><th>Duration</th><th>Status</th></tr>
+        </thead>
+        <tbody id="visitsBody"></tbody>
+    </table>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="panel" hidden>
+    <h2>My Profile</h2>
+    <form id="profileForm" class="stack">
+        <label>Student number <input id="pStudentNumber" disabled></label>
+        <label>First name <input id="pFirstName" required></label>
+        <label>Last name <input id="pLastName" required></label>
+        <label>Email <input id="pEmail" type="email" required></label>
+        <button type="submit">Save changes</button>
+    </form>
+
+    <h2>Change Password</h2>
+    <form id="passwordForm" class="stack">
+        <label>Current password <input id="oldPassword" type="password" required></label>
+        <label>New password <input id="newPassword" type="password" required></label>
+        <label>Confirm new password <input id="confirmNewPassword" type="password" required></label>
+        <button type="submit">Change password</button>
+    </form>
+</section>
+
+<script src="js/api.js"></script>
+<script src="js/student.js"></script>
+</body>
+</html>
